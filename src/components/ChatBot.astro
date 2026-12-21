@@ -199,39 +199,39 @@ Bonjour ! Besoin d'un devis ou d'un conseil chauffage ? Je suis là 👋
       .replace(/[òóôõö]/g,'o').replace(/[ùúûü]/g,'u').replace(/[ç]/g,'c');
 
     // Heures / horaires
-    if (/horaires|heures|quand|ouverture|disponible|quels jours/i.test(q)) {
+    if (/horaires|heures|quand|ouverture|disponible|quels jours/i.test(Q)) {
       return "🕐 Nos horaires :\n\n• Lundi au vendredi : 7h00 – 18h00\n• Samedi : 8h00 – 12h00\n• Dimanche : urgences uniquement\n\nPour les urgences, appelez-nous directement au 0491/87.34.19. Nous intervenons 7 jours sur 7.";
     }
     // Urgence
-    if (/urgence|panne|fuite|en panne|depannage|plus de chauffage/i.test(q)) {
+    if (/urgence|panne|fuite|en panne|depannage|plus de chauffage/i.test(Q)) {
       return "🆘 En cas d'urgence (panne de chaudière, fuite d'eau, canalisation bouchée), appelez-nous immédiatement :\n\n📞 0491/87.34.19\n\nou WhatsApp : https://wa.me/32491873419\n\nNous intervenons rapidement dans tout le Hainaut, 7j/7.";
     }
     // Devis
-    if (/devis|prix|tarif|cout|combien|gratuit/i.test(q)) {
-      return "📋 Le devis est 100% gratuit et sans engagement !\n\nNos prix de référence :\n• Adoucisseur Solucalc (CO₂) : à partir de 1.490€ HTVA, posé\n• Adoucisseur Durlem (sel) : à partir de 1.190€ HTVA, posé\n\nPour un devis personnalisé, rendez-vous sur notre page Contact ou écrivez-nous sur WhatsApp au 0491/87.34.19.";
+    if (/devis|prix|tarif|cout|combien|gratuit/i.test(Q)) {
+      return "📋 Le devis est 100% gratuit et sans engagement !\n\nPour un prix adapté à votre projet, rendez-vous sur notre page Contact ou écrivez-nous sur WhatsApp au 0491/87.34.19.";
     }
     // Zone
-    if (/zone|intervention|ou|commune|hainaut|mons|ghlin|region|secteur/i.test(q)) {
+    if (/zone|interven|commune|hainaut|mons|ghlin|region|secteur/i.test(Q)) {
       return "📍 Nous intervenons dans tout le Hainaut !\n\nBasés à Ghlin (Mons), nous couvrons : Mons, Ghlin, Jemappes, Cuesmes, Nimy, Frameries, Boussu, Quaregnon, Hornu, Pâturages, Saint-Ghislain, Dour et toutes les 65 communes du Hainaut.\n\nVous ne trouvez pas votre commune ? Contactez-nous pour vérifier !";
     }
     // Adoucisseur / Solucalc / Durlem
-    if (/adoucisseur|solucalc|durlem|calcaire|eau dure/i.test(q)) {
-      return "💧 Nous proposons deux adoucisseurs d'eau :\n\n🔹 Solucalc (CO₂) : écologique, zéro sel, zéro électricité, zéro rejet — à partir de 1.490€ HTVA\n🔹 Durlem (sel) : résine échangeuse d'ions, eau ultra-douce (0°TH) — à partir de 1.190€ HTVA\n\nLes deux sont posés par nos techniciens agréés. Devis gratuit sur WhatsApp au 0491/87.34.19 !";
+    if (/adoucisseur|solucalc|durlem|calcaire|eau dure/i.test(Q)) {
+      return "💧 Nous proposons deux adoucisseurs d'eau :\n\n🔹 Solucalc (CO₂) : écologique, zéro sel, zéro électricité, zéro rejet\n🔹 Durlem (sel) : résine échangeuse d'ions, eau ultra-douce (0°TH)\n\nLes deux sont posés par nos techniciens agréés. Devis gratuit sur WhatsApp au 0491/87.34.19 !";
     }
     // Chauffage
-    if (/chaudiere|chauffage|pompe a chaleur|pac|entretien/i.test(q)) {
-      return "🔥 Nous sommes agréés G1 · G2 · L pour l'installation, le remplacement et l'entretien de chaudières (gaz, mazout, condensation) et pompes à chaleur.\n\nL'entretien annuel est obligatoire en Wallonie. Nos techniciens délivrent l'attestation de conformité sur place.\n\nDemandez votre devis gratuit sur notre page Contact !";
+    if (/chaudiere|chauffage|pompe a chaleur|pac|entretien/i.test(Q)) {
+      return "🔥 Chauffage & Moi est agréé CERGA, G1 · G2 · L. Nos techniciens agréés assurent l'installation, le remplacement et l'entretien de chaudières (gaz, mazout, condensation) et de pompes à chaleur.\n\nL'entretien annuel est obligatoire en Wallonie. Nos techniciens délivrent l'attestation de conformité sur place.\n\nDemandez votre devis gratuit sur notre page Contact !";
     }
     // Sanitaire
-    if (/sanitaire|salle de bain|douche|baignoire|plomberie|wc|lavabo/i.test(q)) {
+    if (/sanitaire|salle de bain|douche|baignoire|plomberie|wc|lavabo/i.test(Q)) {
       return "🚿 Nous réalisons tous vos travaux de plomberie et sanitaire : création complète de salle de bain, douche italienne, baignoire îlot, détection de fuites, débouchage, chauffe-eaux…\n\nDevis gratuit et personnalisé. Contactez-nous !";
     }
     // Bonjour / Salutation
-    if (/bonjour|salut|hello|coucou|bonsoir/i.test(q)) {
+    if (/bonjour|salut|hello|coucou|bonsoir/i.test(Q)) {
       return "Bonjour ! 👋 Je suis l'assistant virtuel de Chauffage & Moi. Comment puis-je vous aider ?\n\nVous pouvez me demander :\n• Un devis gratuit\n• Nos horaires\n• Notre zone d'intervention\n• Des infos sur nos adoucisseurs\n• Une urgence dépannage";
     }
     // Contact
-    if (/contact|telephone|tel|appeler|email|mail|adresse/i.test(q)) {
+    if (/contact|telephone|tel|appeler|email|mail|adresse/i.test(Q)) {
       return "📞 Voici nos coordonnées :\n\n• Téléphone : 0491/87.34.19\n• WhatsApp : https://wa.me/32491873419\n• Email : chauffagesanitaire@outlook.com\n• Adresse : Ghlin (Mons), Hainaut, Belgique\n\nOu utilisez notre formulaire de contact pour un devis gratuit !";
     }
 

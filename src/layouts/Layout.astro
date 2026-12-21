@@ -23,7 +23,8 @@ const pageTitle = title ? `${title} | ${siteName}` : `${siteName} — Chauffagis
 const metaDesc = description || defaultDesc;
 const ogTitleStr = ogTitle || pageTitle;
 const ogDesc = ogDescription || metaDesc;
-const canonicalUrl = canonical || Astro.url.href;
+// Domaine en dur : au build statique, Astro.url vaut http://localhost:4321
+const canonicalUrl = canonical || new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), 'https://chauffageetmoi.com').href;
 
 // Schema.org base
 const baseSchema = JSON.stringify({
@@ -38,7 +39,7 @@ const baseSchema = JSON.stringify({
   "vatID": "BE 1023.953.081",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Ghlin",
+    "streetAddress": "Rue de la Garenne 76",
     "addressLocality": "Ghlin",
     "addressRegion": "Hainaut",
     "postalCode": "7011",
@@ -109,12 +110,12 @@ const baseSchema = JSON.stringify({
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
 
   <title>{pageTitle}</title>
 
   <!-- Schema.org LocalBusiness -->
-  <script type="application/ld+json" is:inline>{baseSchema}</script>
+  <script type="application/ld+json" is:inline set:html={baseSchema} />
 </head>
 <body class="bg-white text-gray-900 font-sans antialiased">
   <Header />

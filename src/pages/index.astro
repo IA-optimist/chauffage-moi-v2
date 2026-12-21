@@ -39,7 +39,8 @@ const googleReviews = [
 
 const googleReviewsUrl = 'https://www.google.com/maps/place/Chauffage+%26+Moi+(Coquis-Meunier)';
 const totalReviews = googleReviews.length;
-const avgRating = (googleReviews.reduce((s, r) => s + r.rating, 0) / totalReviews).toFixed(1).replace('.', ',');
+// Arrondi à l'inférieur : 4,95 s'affiche 4,9 (et non 5,0, un avis étant à 4 étoiles)
+const avgRating = (Math.floor((googleReviews.reduce((s, r) => s + r.rating, 0) * 10) / totalReviews) / 10).toFixed(1).replace('.', ',');
 
 const stats = [
   { value: '15+', label: 'ans expérience' },
@@ -49,14 +50,18 @@ const stats = [
 ];
 ---
 
-<Layout description="Chauffagiste et plombier à Mons et dans le Hainaut. Installation chaudières, pompes à chaleur, adoucisseurs, sanitaire. Agréés G1·G2·L. Urgences 7j/7. Devis gratuit sous 24h.">
+<Layout description="Chauffagiste et plombier à Mons et dans le Hainaut. Agréé CERGA, G1·G2·L, avec des techniciens agréés. Chauffage, sanitaire et pompes à chaleur. Urgences 7j/7. Devis gratuit sous 24h.">
   
   <!-- Hero Section - Text only -->
   <section class="bg-stone-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-28 text-center">
-      <div class="inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-        <span class="w-2 h-2 bg-whatsapp rounded-full animate-pulse"></span>
-        <span class="text-stone-700 text-xs font-medium">Agréés G1 · G2 · L — Urgences 7j/7</span>
+      <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
+        <span class="inline-flex items-center gap-2 bg-white border border-stone-200 rounded-full px-4 py-1.5 shadow-sm">
+          <span class="w-2 h-2 bg-whatsapp rounded-full animate-pulse"></span>
+          <span class="text-stone-700 text-xs font-medium">Agréé CERGA · G1 · G2 · L</span>
+        </span>
+        <span class="inline-flex items-center bg-white border border-stone-200 rounded-full px-4 py-1.5 shadow-sm text-stone-700 text-xs font-medium">Techniciens agréés</span>
+        <span class="inline-flex items-center bg-white border border-stone-200 rounded-full px-4 py-1.5 shadow-sm text-stone-700 text-xs font-medium">Urgences 7j/7</span>
       </div>
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tightish text-marine leading-[1.05] mb-6">
         Votre confort,<br/>notre expertise.
@@ -77,7 +82,7 @@ const stats = [
       </div>
       <a href="#avis-google" class="inline-flex items-center gap-2 text-stone-600 hover:text-marine text-sm transition-colors">
         <span class="text-yellow-400">★★★★★</span>
-        <span><strong class="text-marine">4,9/5</strong> sur 20 avis Google</span>
+        <span><strong class="text-marine">{avgRating}/5</strong> sur {totalReviews} avis Google</span>
       </a>
     </div>
   </section>
