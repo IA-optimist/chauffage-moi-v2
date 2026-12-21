@@ -4,7 +4,8 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const FROM_EMAIL = 'Chauffage & Moi <contact@chauffageetmoi.com>';
-const TO_EMAIL = 'chauffagesanitaire@outlook.com';
+// Boîte principale du site + boîte Outlook de Tarek (aucune demande perdue)
+const TO_EMAILS = ['info@chaudpro.be', 'chauffagesanitaire@outlook.com'];
 
 interface ContactPayload {
   typeDemande?: string;
@@ -128,7 +129,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const { error } = await resend.emails.send({
       from: FROM_EMAIL,
-      to: [TO_EMAIL],
+      to: TO_EMAILS,
       replyTo: payload.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(payload.email) ? payload.email : undefined,
       subject: `Demande de devis — ${typeLabel} — ${nomComplet}`,
       html: buildHtml(payload),
