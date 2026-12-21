@@ -70,9 +70,10 @@ const googleReviews = [
 ];
 
 const googleReviewsUrl = 'https://www.google.com/maps/place/Chauffage+%26+Moi+(Coquis-Meunier)';
-const totalReviews = googleReviews.length;
-// Arrondi à l'inférieur : 4,95 s'affiche 4,9 (et non 5,0, un avis étant à 4 étoiles)
-const avgRating = (Math.floor((googleReviews.reduce((s, r) => s + r.rating, 0) * 10) / totalReviews) / 10).toFixed(1).replace('.', ',');
+// Note et nombre d'avis affichés sur la fiche Google (relevés le 21/12/2026) — à mettre à jour de temps en temps.
+// La liste ci-dessus n'est qu'une sélection de ces avis.
+const totalReviews = 34;
+const avgRating = '5,0';
 
 const stats = [
   { value: '15+', label: 'ans expérience' },
@@ -266,7 +267,7 @@ const stats = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <span class="section-eyebrow">Avis Google vérifiés</span>
       <h2 class="section-title">Ce que disent nos clients</h2>
-      <p class="section-lead">{totalReviews} avis Google de clients satisfaits dans tout le Hainaut.</p>
+      <p class="section-lead">{totalReviews} avis Google de clients satisfaits dans tout le Hainaut. En voici une sélection.</p>
 
       <!-- Score card -->
       <div class="max-w-2xl mx-auto bg-white border border-stone-200 rounded-2xl shadow-sm p-6 mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
