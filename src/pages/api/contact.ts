@@ -4,8 +4,7 @@ import { Resend } from 'resend';
 export const prerender = false;
 
 const FROM_EMAIL = 'Chauffage & Moi <contact@chauffageetmoi.com>';
-// Boîte principale du site + boîte Outlook de Tarek (aucune demande perdue)
-const TO_EMAILS = ['info@chaudpro.be', 'chauffagesanitaire@outlook.com'];
+const TO_EMAILS = ['info@chaudpro.be'];
 
 interface ContactPayload {
   typeDemande?: string;
