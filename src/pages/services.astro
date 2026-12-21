@@ -2,6 +2,8 @@
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 
+const servicesSchema = {"@type": "ItemList", "@id": "https://chauffageetmoi.com/services#liste", "name": "Services de Chauffage & Moi", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "Installation et entretien de chaudières", "description": "Installation, remplacement et entretien de chaudières gaz, mazout et à condensation par des techniciens agréés G1, G2 et L.", "url": "https://chauffageetmoi.com/services#chauffage", "serviceType": "Installation et entretien de chaudières", "provider": {"@id": "https://chauffageetmoi.com/#entreprise"}, "areaServed": {"@type": "AdministrativeArea", "name": "Province de Hainaut"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "Pompes à chaleur", "description": "Pompes à chaleur air/eau, géothermie et systèmes hybrides, avec audit énergétique et accompagnement aux primes Habitation.", "url": "https://chauffageetmoi.com/services#energies", "serviceType": "Pompes à chaleur", "provider": {"@id": "https://chauffageetmoi.com/#entreprise"}, "areaServed": {"@type": "AdministrativeArea", "name": "Province de Hainaut"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "Salles de bain et plomberie", "description": "Rénovation complète de salles de bain, douches italiennes, chauffe-eau, détection de fuites et plomberie.", "url": "https://chauffageetmoi.com/services#sanitaire", "serviceType": "Salles de bain et plomberie", "provider": {"@id": "https://chauffageetmoi.com/#entreprise"}, "areaServed": {"@type": "AdministrativeArea", "name": "Province de Hainaut"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "Adoucisseurs d'eau", "description": "Pose d'adoucisseurs Solucalc (CO₂, sans sel) et Durlem (au sel).", "url": "https://chauffageetmoi.com/services#gamme", "serviceType": "Adoucisseurs d'eau", "provider": {"@id": "https://chauffageetmoi.com/#entreprise"}, "areaServed": {"@type": "AdministrativeArea", "name": "Province de Hainaut"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "Dépannage chauffage et plomberie", "description": "Dépannage urgent 7j/7 : panne de chauffage, fuite d'eau, canalisation bouchée.", "url": "https://chauffageetmoi.com/services#depannage", "serviceType": "Dépannage chauffage et plomberie", "provider": {"@id": "https://chauffageetmoi.com/#entreprise"}, "areaServed": {"@type": "AdministrativeArea", "name": "Province de Hainaut"}}}]};
+
 const galChaudiere = [
   { src: '/photos/chaudiere-vaillant-cave.jpg', caption: 'Chaudière Vaillant — installation cave' },
   { src: '/photos/chaudiere-vaillant-brique.jpg', caption: 'Chaudière Vaillant — installation mur brique' },
@@ -21,14 +23,14 @@ const galSanitaire = [
 ];
 ---
 
-<Layout title="Services" description="Chauffagiste et plombier à Mons : chaudières, pompes à chaleur, sanitaire et adoucisseurs. Agréé CERGA, G1·G2·L, avec des techniciens agréés. Devis gratuit sous 24h. Urgences 7j/7.">
+<Layout title="Services chauffage et sanitaire à Mons" description="Chauffagiste agréé CERGA, G1, G2 et L à Mons : chaudières gaz et mazout, pompes à chaleur, salles de bain, adoucisseurs, dépannage 7j/7. Devis gratuit." schema={servicesSchema}>
 
   <!-- Hero -->
   <section class="bg-stone-50">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20">
       <div class="max-w-3xl">
-        <span class="text-cuivre font-semibold text-xs uppercase tracking-[0.18em] mb-3 block">Nos services</span>
         <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tightish text-marine leading-[1.1] mb-5">
+          <span class="text-cuivre font-semibold text-xs uppercase tracking-[0.18em] mb-3 block">Chauffage, sanitaire et pompes à chaleur à Mons</span>
           Une seule entreprise,<br/>tous les savoir-faire.
         </h1>
         <p class="text-lg text-stone-600 leading-relaxed">

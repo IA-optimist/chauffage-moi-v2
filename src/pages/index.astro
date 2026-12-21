@@ -2,6 +2,38 @@
 export const prerender = true;
 import Layout from '../layouts/Layout.astro';
 
+const faq = [
+  [
+    "Dans quelles communes intervenez-vous ?",
+    "Nous sommes basés à Ghlin (Mons) et intervenons dans toute la province de Hainaut : Mons, Saint-Ghislain, Boussu, Quaregnon, Frameries, Jurbise, La Louvière, Soignies, Ath, Tournai, Charleroi et toutes les autres communes de la province."
+  ],
+  [
+    "Quels sont vos agréments ?",
+    "Chauffage & Moi est agréé CERGA, le label de qualité des installateurs gaz naturel en Belgique. Nos techniciens disposent des agréments wallons G1 et G2 (chaudières gaz) et L (chaudières mazout), nécessaires pour l'entretien et le contrôle des installations de chauffage central."
+  ],
+  [
+    "Le devis est-il gratuit ?",
+    "Oui. Le devis est gratuit et sans engagement, et nous vous répondons sous 24 heures. Faites votre demande via le formulaire de contact, par téléphone ou sur WhatsApp au 0491 87 34 19."
+  ],
+  [
+    "Intervenez-vous en urgence ?",
+    "Oui, 7 jours sur 7 : panne de chauffage, fuite d'eau, canalisation bouchée. Appelez le 0491 87 34 19 ou écrivez-nous sur WhatsApp en précisant votre adresse et le problème."
+  ],
+  [
+    "Quels sont vos horaires ?",
+    "Du lundi au vendredi de 7 h à 18 h et le samedi de 8 h à 12 h. Les urgences sont prises en charge 7 jours sur 7."
+  ],
+  [
+    "Installez-vous des pompes à chaleur ?",
+    "Oui : pompes à chaleur air/eau, géothermie et systèmes hybrides. Nous réalisons l'audit énergétique et vous accompagnons dans les démarches pour les primes Habitation en Wallonie."
+  ],
+  [
+    "Quel adoucisseur d'eau choisir ?",
+    "Nous posons deux technologies. Solucalc fonctionne au CO₂, sans sel, sans électricité et sans rejet d'eau, et conserve le calcium et le magnésium. Durlem est un adoucisseur au sel à résine, qui donne une eau très douce et convient aux grandes familles et aux eaux très dures."
+  ]
+];
+const faqSchema = {"@type": "FAQPage", "@id": "https://chauffageetmoi.com/#faq", "mainEntity": [{"@type": "Question", "name": "Dans quelles communes intervenez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous sommes basés à Ghlin (Mons) et intervenons dans toute la province de Hainaut : Mons, Saint-Ghislain, Boussu, Quaregnon, Frameries, Jurbise, La Louvière, Soignies, Ath, Tournai, Charleroi et toutes les autres communes de la province."}}, {"@type": "Question", "name": "Quels sont vos agréments ?", "acceptedAnswer": {"@type": "Answer", "text": "Chauffage & Moi est agréé CERGA, le label de qualité des installateurs gaz naturel en Belgique. Nos techniciens disposent des agréments wallons G1 et G2 (chaudières gaz) et L (chaudières mazout), nécessaires pour l'entretien et le contrôle des installations de chauffage central."}}, {"@type": "Question", "name": "Le devis est-il gratuit ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Le devis est gratuit et sans engagement, et nous vous répondons sous 24 heures. Faites votre demande via le formulaire de contact, par téléphone ou sur WhatsApp au 0491 87 34 19."}}, {"@type": "Question", "name": "Intervenez-vous en urgence ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, 7 jours sur 7 : panne de chauffage, fuite d'eau, canalisation bouchée. Appelez le 0491 87 34 19 ou écrivez-nous sur WhatsApp en précisant votre adresse et le problème."}}, {"@type": "Question", "name": "Quels sont vos horaires ?", "acceptedAnswer": {"@type": "Answer", "text": "Du lundi au vendredi de 7 h à 18 h et le samedi de 8 h à 12 h. Les urgences sont prises en charge 7 jours sur 7."}}, {"@type": "Question", "name": "Installez-vous des pompes à chaleur ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui : pompes à chaleur air/eau, géothermie et systèmes hybrides. Nous réalisons l'audit énergétique et vous accompagnons dans les démarches pour les primes Habitation en Wallonie."}}, {"@type": "Question", "name": "Quel adoucisseur d'eau choisir ?", "acceptedAnswer": {"@type": "Answer", "text": "Nous posons deux technologies. Solucalc fonctionne au CO₂, sans sel, sans électricité et sans rejet d'eau, et conserve le calcium et le magnésium. Durlem est un adoucisseur au sel à résine, qui donne une eau très douce et convient aux grandes familles et aux eaux très dures."}}]};
+
 const communesHainaut = [
   'Aiseau-Presles', 'Anderlues', 'Antoing', 'Ath', 'Beaumont', 'Beloeil', 'Bernissart', 'Binche', 'Boussu', 'Braine-le-Comte',
   'Brugelette', 'Brunehaut', 'Celles', 'Chapelle-lez-Herlaimont', 'Charleroi', 'Châtelet', 'Chièvres', 'Chimay', 'Colfontaine',
@@ -50,7 +82,7 @@ const stats = [
 ];
 ---
 
-<Layout description="Chauffagiste et plombier à Mons et dans le Hainaut. Agréé CERGA, G1·G2·L, avec des techniciens agréés. Chauffage, sanitaire et pompes à chaleur. Urgences 7j/7. Devis gratuit sous 24h.">
+<Layout description="Chauffagiste et plombier à Ghlin (Mons), agréé CERGA, G1, G2 et L : chaudières, pompes à chaleur, sanitaire. Urgences 7j/7, devis gratuit sous 24 h." schema={faqSchema}>
   
   <!-- Hero Section - Text only -->
   <section class="bg-stone-50">
@@ -64,6 +96,7 @@ const stats = [
         <span class="inline-flex items-center bg-white border border-stone-200 rounded-full px-4 py-1.5 shadow-sm text-stone-700 text-xs font-medium">Urgences 7j/7</span>
       </div>
       <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tightish text-marine leading-[1.05] mb-6">
+        <span class="text-cuivre font-semibold text-xs uppercase tracking-[0.18em] mb-3 block">Chauffagiste et plombier à Mons et dans le Hainaut</span>
         Votre confort,<br/>notre expertise.
       </h1>
       <p class="text-lg text-stone-600 mb-10 max-w-2xl mx-auto leading-relaxed">
@@ -317,6 +350,25 @@ const stats = [
         <p class="text-center text-stone-500 text-xs mt-6">
           Vous ne trouvez pas votre commune ? Contactez-nous — nous couvrons l'ensemble du Hainaut et ses environs.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-20 lg:py-28 bg-stone-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="section-eyebrow">Questions fréquentes</span>
+      <h2 class="section-title">Vos questions, nos réponses</h2>
+      <div class="mt-10 divide-y divide-stone-200 border-y border-stone-200 bg-white rounded-2xl px-5 sm:px-8">
+        {faq.map(([q, a]) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-marine">
+              <h3 class="text-base sm:text-lg">{q}</h3>
+              <span class="text-cuivre text-xl leading-none transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-3 text-stone-600 leading-relaxed">{a}</p>
+          </details>
+        ))}
       </div>
     </div>
   </section>

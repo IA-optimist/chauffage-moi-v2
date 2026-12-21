@@ -1,0 +1,19 @@
+---
+export const prerender = true;
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page introuvable" description="Cette page n'existe pas ou a été déplacée." noindex>
+  <section class="bg-stone-50">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 text-center">
+      <span class="section-eyebrow">Erreur 404</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tightish text-marine mb-5">Cette page est introuvable</h1>
+      <p class="text-lg text-stone-600 mb-10">Elle a peut-être été déplacée. Voici où trouver ce que vous cherchez :</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-primary">Accueil</a>
+        <a href="/services" class="btn-secondary">Nos services</a>
+        <a href="/contact" class="btn-secondary">Demander un devis</a>
+      </div>
+    </div>
+  </section>
+</Layout>

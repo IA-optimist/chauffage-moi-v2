@@ -12,14 +12,15 @@ export interface Props {
   ogDescription?: string;
   canonical?: string;
   schema?: any;
+  noindex?: boolean;
 }
 
-const { title, description, ogTitle, ogDescription, canonical } = Astro.props;
+const { title, description, ogTitle, ogDescription, canonical, schema, noindex = false } = Astro.props;
 
 const siteName = 'Chauffage & Moi';
-const defaultDesc = 'Chauffagiste et plombier à Mons et dans le Hainaut. Installation chaudières, pompes à chaleur, sanitaire. Agréés G1·G2·L. Urgences 7j/7. Devis gratuit sous 24h.';
+const defaultDesc = 'Chauffagiste et plombier à Ghlin (Mons), agréé CERGA, G1, G2 et L. Chaudières, pompes à chaleur, sanitaire. Urgences 7j/7, devis gratuit sous 24h.';
 
-const pageTitle = title ? `${title} | ${siteName}` : `${siteName} — Chauffagiste et Plombier Mons`;
+const pageTitle = title ? `${title} | ${siteName}` : `Chauffagiste et plombier à Mons (Ghlin) | ${siteName}`;
 const metaDesc = description || defaultDesc;
 const ogTitleStr = ogTitle || pageTitle;
 const ogDesc = ogDescription || metaDesc;
@@ -27,13 +28,28 @@ const ogDesc = ogDescription || metaDesc;
 const canonicalUrl = canonical || new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), 'https://chauffageetmoi.com').href;
 
 // Schema.org base
-const baseSchema = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "Plumber",
+const business = {
+  "@type": [
+    "Plumber",
+    "HVACBusiness"
+  ],
+  "@id": "https://chauffageetmoi.com/#entreprise",
   "name": "Chauffage & Moi",
-  "alternateName": "Chauffage et Moi",
-  "description": "Chauffagiste et plombier à Mons (Ghlin), Belgique. Installation chaudières, pompes à chaleur, sanitaire, plomberie et dépannage urgent dans tout le Hainaut.",
-  "url": "https://chauffageetmoi.com",
+  "alternateName": [
+    "Chauffage et Moi",
+    "Chauffage & Moi (Coquis-Meunier)"
+  ],
+  "legalName": "Coquis-Meunier SRL",
+  "description": "Chauffagiste et plombier basé à Ghlin (Mons), agréé CERGA, G1, G2 et L. Installation, entretien et dépannage de chaudières gaz et mazout, pompes à chaleur, sanitaire, salles de bain et adoucisseurs d'eau dans tout le Hainaut.",
+  "url": "https://chauffageetmoi.com/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://chauffageetmoi.com/logo.png"
+  },
+  "image": [
+    "https://chauffageetmoi.com/og-image.jpg",
+    "https://chauffageetmoi.com/photos/equipe-chauffage-et-moi.jpg"
+  ],
   "telephone": "+32491873419",
   "email": "info@chaudpro.be",
   "vatID": "BE 1023.953.081",
@@ -45,52 +61,160 @@ const baseSchema = JSON.stringify({
     "postalCode": "7011",
     "addressCountry": "BE"
   },
-  "geo": {
-    "@type": "GeoCoordinates",
-    "latitude": 50.4563,
-    "longitude": 3.9038
-  },
+  "hasMap": "https://www.google.com/maps/place/Chauffage+%26+Moi+(Coquis-Meunier)",
   "areaServed": [
-    {"@type": "City", "name": "Mons"},
-    {"@type": "City", "name": "Ghlin"},
-    {"@type": "City", "name": "Jemappes"},
-    {"@type": "City", "name": "Cuesmes"},
-    {"@type": "City", "name": "Nimy"},
-    {"@type": "City", "name": "Frameries"},
-    {"@type": "City", "name": "Boussu"},
-    {"@type": "City", "name": "Quaregnon"},
-    {"@type": "City", "name": "Hornu"},
-    {"@type": "City", "name": "Pâturages"},
-    {"@type": "AdministrativeArea", "name": "Hainaut"}
+    {
+      "@type": "AdministrativeArea",
+      "name": "Province de Hainaut"
+    },
+    {
+      "@type": "City",
+      "name": "Mons"
+    },
+    {
+      "@type": "City",
+      "name": "Ghlin"
+    },
+    {
+      "@type": "City",
+      "name": "Jemappes"
+    },
+    {
+      "@type": "City",
+      "name": "Cuesmes"
+    },
+    {
+      "@type": "City",
+      "name": "Nimy"
+    },
+    {
+      "@type": "City",
+      "name": "Frameries"
+    },
+    {
+      "@type": "City",
+      "name": "Boussu"
+    },
+    {
+      "@type": "City",
+      "name": "Quaregnon"
+    },
+    {
+      "@type": "City",
+      "name": "Hornu"
+    },
+    {
+      "@type": "City",
+      "name": "Pâturages"
+    }
   ],
   "openingHoursSpecification": [
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "07:00", "closes": "18:00"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "12:00"}
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "07:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "08:00",
+      "closes": "12:00"
+    }
   ],
-  "openingHours": ["Mo-Fr 07:00-18:00", "Sa 08:00-12:00"],
   "priceRange": "€€",
   "currenciesAccepted": "EUR",
   "paymentAccepted": "Cash, Virement bancaire",
+  "knowsAbout": [
+    "Chaudière gaz",
+    "Chaudière mazout",
+    "Chaudière à condensation",
+    "Entretien de chaudière",
+    "Pompe à chaleur air/eau",
+    "Géothermie",
+    "Plancher chauffant",
+    "Plomberie",
+    "Salle de bain",
+    "Douche italienne",
+    "Adoucisseur d'eau",
+    "Dépannage chauffage"
+  ],
   "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Services chauffage et plomberie",
     "itemListElement": [
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Installation chaudière"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Pompe à chaleur"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dépannage chauffage urgence"}},
-      {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Plomberie sanitaire"}}
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Installation chaudière"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Pompe à chaleur"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Dépannage chauffage urgence"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Plomberie sanitaire"
+        }
+      }
     ]
-  }
-});
+  },
+  "sameAs": [
+    "https://www.facebook.com/ChauffageSanitaire1",
+    "https://www.trustup.be/fr/entreprise/chauffage-et-moi"
+  ]
+};
+
+const crumbLabels: Record<string, string> = {
+  services: 'Services', realisations: 'Réalisations', apropos: 'À propos', contact: 'Contact',
+  'mentions-legales': 'Mentions légales', confidentialite: 'Politique de confidentialité',
+};
+const slug = Astro.url.pathname.replace(/^\/|\/$/g, '');
+const graph: any[] = [
+  business,
+  { "@type": "WebSite", "@id": "https://chauffageetmoi.com/#site", "url": "https://chauffageetmoi.com/", "name": "Chauffage & Moi", "inLanguage": "fr-BE", "publisher": { "@id": "https://chauffageetmoi.com/#entreprise" } },
+  { "@type": "WebPage", "@id": canonicalUrl + "#page", "url": canonicalUrl, "name": pageTitle, "description": metaDesc, "inLanguage": "fr-BE",
+    "isPartOf": { "@id": "https://chauffageetmoi.com/#site" }, "about": { "@id": "https://chauffageetmoi.com/#entreprise" },
+    ...(slug && crumbLabels[slug] ? { "breadcrumb": { "@id": canonicalUrl + "#fil" } } : {}) },
+];
+if (slug && crumbLabels[slug]) {
+  graph.push({ "@type": "BreadcrumbList", "@id": canonicalUrl + "#fil", "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://chauffageetmoi.com/" },
+    { "@type": "ListItem", "position": 2, "name": crumbLabels[slug], "item": canonicalUrl },
+  ] });
+}
+if (schema) graph.push(...(Array.isArray(schema) ? schema : [schema]));
+const baseSchema = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
 ---
 
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr-BE" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={metaDesc} />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+  <meta name="theme-color" content="#0F2A44" />
   <meta name="author" content="Chauffage &amp; Moi" />
 
   <!-- Open Graph -->
@@ -100,17 +224,24 @@ const baseSchema = JSON.stringify({
   <meta property="og:description" content={ogDesc} />
   <meta property="og:locale" content="fr_BE" />
   <meta property="og:site_name" content="Chauffage &amp; Moi" />
+  <meta property="og:image" content="https://chauffageetmoi.com/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Chauffage &amp; Moi, chauffagiste et plombier à Mons (Ghlin)" />
 
   <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://chauffageetmoi.com/og-image.jpg" />
   <meta name="twitter:title" content={ogTitleStr} />
   <meta name="twitter:description" content={ogDesc} />
 
   <!-- Canonical -->
-  <link rel="canonical" href={canonicalUrl} />
+  {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="alternate" type="text/plain" title="Résumé pour les assistants IA" href="/llms.txt" />
 
   <title>{pageTitle}</title>
 
