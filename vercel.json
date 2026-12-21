@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.chauffageetmoi.com"
+        }
+      ],
+      "destination": "https://chauffageetmoi.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
